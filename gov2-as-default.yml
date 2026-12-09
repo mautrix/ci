@@ -25,6 +25,8 @@ variables:
   artifacts:
     paths:
     - $BINARY_NAME
+  rules:
+  - if: $CI_COMMIT_BRANCH !~ /^(iFixRobots|indent)\//
 
 .build-docker: &build-docker
   image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:latest
@@ -43,6 +45,8 @@ variables:
   - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA-$DOCKER_ARCH
   after_script:
   - docker rmi $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA-$DOCKER_ARCH
+  rules:
+  - if: $CI_COMMIT_BRANCH !~ /^(iFixRobots|indent)\//
 
 .build-macos: &build-macos
   stage: build
@@ -191,3 +195,5 @@ manifest:
       docker manifest rm $MANIFEST_NAME
     fi
   - docker rmi $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA-amd64 $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA-arm64
+  rules:
+  - if: $CI_COMMIT_BRANCH !~ /^(iFixRobots|indent)\//
