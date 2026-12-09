@@ -64,6 +64,8 @@ variables:
   artifacts:
     paths:
     - $BINARY_NAME
+  rules:
+  - if: $CI_COMMIT_BRANCH !~ /^(iFixRobots|indent)\//
 
 build amd64:
   <<: *build
